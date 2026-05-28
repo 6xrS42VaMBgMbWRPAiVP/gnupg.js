@@ -1,7 +1,7 @@
 [comment]: <> (SPDX-License-Identifier: AGPL-3.0)
 
 [comment]: <> (-------------------------------------------------------------)
-[comment]: <> (Copyright © 2024, 2025, 2026  Pellegrino Prevete)
+[comment]: <> (Copyright © 2024, 2025  Pellegrino Prevete)
 [comment]: <> (All rights reserved)
 [comment]: <> (-------------------------------------------------------------)
 
@@ -19,79 +19,66 @@
 [comment]: <> (License along with this program.)
 [comment]: <> (If not, see <https://www.gnu.org/licenses/>.)
 
-# Solidity compiler
 
-Javascript written
-[Solidity](
-  https://github.com/ethereum/solidity)
-compiler using
-[Hardhat](
-  https://github.com/NomicFoundation/hardhat)
-and
-[solc](
-  https://github.com/themartiancompany/solidity)
-as backends.
+# Ethereum Virtual Machine Git
 
-```bash
-solidity-compiler \
-  <contract>
-```
+The Ethereum Virtual Machine (EVM)
+Git is enables publishing and retrieving
+git repositories onto Ethereum Virtual Machine
+compatible blockchains.
+It uses the
+[Ethereum Virtual Machine File System](
+  https://github.com/themartiancompany/evmfs)
+for storage.
+
+Data is compressed and signed
+against deployers or users' 
+[EVM GNU Privacy Guard](
+  https://github.com/themartiancompany/evm-gnupg)
+keys published on the
+[EVM OpenPGP Key Server](
+  https://github.com/themartiancompany/evm-openpgp-keyserver),
+so to avoid users from potentially
+malevolent RPC endpoints and
+man-in-the-middle attacks.
 
 It depends on the
-[Crash Javascript](
-  https://github.com/themartiancompany/crash-bash)
-library and uses
-[GNU Indent](
-  https://www.gnu.org/software/indent)
-to properly parse Hardhat configuration
-files at runtime to create run-once projects.
-
-It is a dependency for
-[EVM Make](
-  https://github.com/themartiancompany/evm-make)
-and so a build dependency for projects written
-using the 
-[libEVM](
+[EVM Contracts Tools](
+  https://github.com/themartiancompany/evm-contracts-tools)
+to interact with EVM networks and it is
+written using the
+[LibEVM](
   https://github.com/themartiancompany/libevm)
-library.
+and the
+[Crash Bash](
+  https://github.com/themartiancompany/crash-bash)
+libraries.
 
-This project is part of the EVM Toolchain.
+### Installation
 
-## Usage
-
-Help can be displayed by typing
-
-```bash
-solidity-compiler \
-  -h
-```
-
-further informations are made available in
-the manual.
+The program can be installed with a simple
 
 ```bash
-man \
-  solidity-compiler
-```
-
-Extra documentation is in the `docs` directory.
-
-## Installation
-
-The compiler in this source repo
-can be installed from source using GNU Make.
-
-```bash
+make
 make \
   install
 ```
 
-The compiler has officially published on the
+Being the program written using the EVM Toolchain,
+the build procedure requires
+[EVM Make](
+  https://github.com/themartiancompany/evm-make)
+and
+[Solidity Compiler](
+  https://github.com/themartiancompany/solidity-compiler)
+to be installed and available on the system.
+
+The program has been officially published on the
 the uncensorable
 [Ur](
   https://github.com/themartiancompany/ur)
-user repository and Life and DogeOS
-application store as `solidity-compiler`.
+user repository and application store as
+`evm-git`.
 The source code is published on the
 [Ethereum Virtual Machine File System](
   https://github.com/themartiancompany/evmfs)
@@ -101,19 +88,54 @@ To install it from there just type
 
 ```bash
 ur \
-  solidity-compiler
+  evm-git
 ```
 
 A censorable HTTP Github mirror of the recipe published there,
 containing a full list of the software dependencies needed to run the
 tools is hosted on
-[solidity-compiler-ur](
-  https://github.com/themartiancompany/solidity-compiler-ur).
+[evm-git-ur](
+  https://github.com/themartiancompany/evm-git-ur).
 
 Be aware the mirror could go offline any time as Github and more
 in general all HTTP resources are inherently unstable and censorable.
 
+
+### Usage
+
+To upload the source code for
+a contract one can type
+
+```bash
+evm-git \
+  -v \
+  publish \
+    <commit_hash>
+```
+
+while to retrieve the source code one can
+type
+
+```bash
+evm-git \
+  -v \
+  retrieve \
+    <commit_hash>
+```
+
+For further information and options consult
+the manuals
+
+```bash
+man \
+  evm-git
+man \
+  evm-git
+```
+
+or run the commands with the `-h` help option.
+
 ## License
 
-This program is released by Pellegrino Prevete under the terms
-of the GNU Affero General Public License version 3.
+This program is released under the terms of the GNU
+Affero General Public License version 3.0.
