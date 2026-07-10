@@ -1,8 +1,8 @@
-{ "name": "evm-git",
+{ "name": "evm-gnupg",
   "version":
     "0.0.2",
   "description":
-    "Git On Ethereum.",
+    "'OpenPGP on Ethereum' reference Javascript client.",
   "funding": {
     "type":
       "patreon",
@@ -10,7 +10,7 @@
       "https://patreon.com/tallero"
   },
   "man": [
-    "./man/evm-git.1"
+    "./man/evm-gpg.1"
   ],
   "files": [
     "AUTHORS.rst",
@@ -18,8 +18,8 @@
     "README.md",
     "dist",
     "lib",
-    "libevm-git",
-    "libevm-git.webpack.config.js",
+    "libevm-gpg",
+    "libevm-gpg.webpack.config.js",
     "evm-git",
     "fs-worker.webpack.config.js",
     "package.json",
@@ -33,30 +33,30 @@
     "ethereum"
   ],
   "homepage":
-    "https://github.com/themartiancompany/evm-git",
+    "https://github.com/themartiancompany/evm-gnupg",
   "bugs": {
     "url":
-      "https://github.com/themartiancompany/evm-git.js/issues"
+      "https://github.com/themartiancompany/evm-gnupg.js/issues"
   },
   "repository": {
     "type":
       "git",
     "url":
-      "git+https://github.com/themartiancompany/evm-git.js.git"
+      "git+https://github.com/themartiancompany/evm-gnupg.js.git"
   },
   "license":
     "AGPL-3.0-or-later",
   "author": {
     "name":
-      "Pellegrino Prevete",
+      "The Martian Company",
     "email":
-      "pellegrinoprevete@gmail.com",
+      "dvorak@0x87003Bd6C074C713783df04f36517451fF34CBEf",
     "url":
-      "https://github.com/tallero"
+      "https://github.com/themartiancompany"
   },
   "devDependencies": {
     "crash-js-webpack":
-      "^0.0.10",
+      "^0.0.40",
     "flatted":
       "^3.2.9",
     "eslint":
@@ -74,40 +74,32 @@
   },
   "dependencies": {
     "crash-js":
-      "^0.1.111",
-    "hardhat":
-      "^3.5.1",
+      "^0.11.111111111",
     "evm-wallet.js":
-      "^0.0.45",
+      "^0.0.64",
     "libevm":
-      "^0.0.26",
-    "evm-deployer":
-      "^0.0.1",
+      "^0.0.29",
     "yargs":
       "18.0.0"
   },
   "optionalDependencies": {
   },
   "overrides": {
-    "evm-deployer":
-      "^0.0.1",
     "evm-wallet.js":
-      "^0.0.45",
-    "evm-chains-info":
-      "^0.0.22",
+      "^0.0.64",
     "libevm":
-      "^0.0.26"
+      "^0.0.29"
   },
   "type":
     "commonjs",
   "main":
-    "libevm-git",
+    "libevm-gpg",
   "bin":
     { 
-      "evm-git":
-        "evm-git",
-      "egit":
-        "egit"
+      "evm-gpg":
+        "evm-gpg",
+      "evm-gpg.js":
+        "evm-gpg.js"
     },
   "yargs": {
     "parse-numbers":
@@ -117,11 +109,11 @@
   },
   "scripts": {
     "build-bin":
-      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details && mv 'solidity-compiler.js' 'dist/solidity-compiler'",
+      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details && mv 'evm-gpg.js' 'dist/evm-gpg'",
     "build-fs-worker":
-      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details && cp 'fs-worker.js' 'dist/solidity-compiler' && cp 'fs-worker.js' 'dist/libsolidity-compiler'",
+      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details && cp 'fs-worker.js' 'dist/evm-gpg' && cp 'fs-worker.js' 'dist/libevm-gpg'",
     "build-lib":
-      "npx webpack --mode 'production' --config 'libsolidity-compiler.webpack.config.cjs' --stats-error-details && mv 'libsolidity-compiler.js' 'dist/libsolidity-compiler'",
+      "npx webpack --mode 'production' --config 'libevm-gpg.webpack.config.cjs' --stats-error-details && mv 'libevm-gpg.js' 'dist/libevm-gpg'",
     "build":
       "npm run lint && npm run build-fs-worker && npm run build-lib && npm run build-bin",
     "lint":
@@ -129,7 +121,7 @@
     "publish-npm":
       "npm run build && npm publish --access public",
     "start":
-      "npx safely-serve 'dist/solidity-compiler' --port 3000 --https --no-cache",
+      "npx safely-serve 'dist/evm-gpg'",
     "test":
       "echo \"Error: no test specified\" && exit 1"
   }
