@@ -1,6 +1,6 @@
 { "name": "evm-gnupg",
   "version":
-    "0.0.2",
+    "0.0.3",
   "description":
     "'OpenPGP on Ethereum' reference Javascript client.",
   "funding": {
