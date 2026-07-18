@@ -57,12 +57,12 @@ NPM_FILES=\
   "COPYING" \
   "AUTHORS.rst" \
   "dist" \
+  "evm-gpg" \
   "lib" \
-  "$(_PROJECT)" \
   "eslint.config.mjs" \
   "fs-worker.webpack.config.cjs" \
-  "lib$(_PROJECT)" \
-  "lib$(_PROJECT).webpack.config.cjs" \
+  "libevm-gpg" \
+  "libevm-gpg.webpack.config.cjs" \
   "package.json" \
   "webpack.config.cjs"
 
@@ -180,14 +180,11 @@ build-npm:
 	  "."; \
 	chmod \
 	  +x \
-	  "$(_PROJECT)"; \
+	  "evm-gpg"; \
 	npm \
 	  pack; \
-	chmod \
-	  +x \
-	  "$(_PROJECT)"; \
 	mv \
-	  "$(_PROJECT_NPM)-$${_version}.tgz" \
+	  "$(_PROJECT)-$${_version}.tgz" \
 	  ".."
 
 

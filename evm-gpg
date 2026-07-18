@@ -248,13 +248,10 @@ async function
       _get_date_human();
   }
   _cache_dir_auto_detect();
-
-  if ( typeof(
-         wallet_name) == "undefined" ||
-       wallet_name == "" ) {
-    wallet_name =
-      "default";
-  }
+  _set_override(
+    "wallet",
+    "name",
+    "default");
   if ( typeof(
          target_command) == "undefined" ||
        target_command == "" ) {
