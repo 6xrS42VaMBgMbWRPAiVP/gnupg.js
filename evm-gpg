@@ -114,6 +114,30 @@ const
 const
   _wallet_overrides_set =
     _libevm_module._wallet_overrides_set;
+const
+  _libevm_gpg_module =
+    require(
+      "libevm-gpg");
+/* global
+     _cache_dir_auto_detect */
+  _cache_dir_auto_detect =
+    _libevm_gpg_module._cache_dir_auto_detect;
+/* global
+     _call_timeout_auto_detect */
+  _call_timeout_auto_detect =
+    _libevm_gpg_module._call_timeout_auto_detect;
+/* global
+     _key_fingerprint_auto_detect */
+  _key_fingerprint_auto_detect =
+    _libevm_gpg_module._key_fingerprint_auto_detect;
+/* global
+     _target_key_auto_detect */
+  _target_key_auto_detect =
+    _libevm_gpg_module._target_key_auto_detect;
+/* global
+     _tasks_parallel_auto_detect */
+  _tasks_parallel_auto_detect =
+    _libevm_gpg_module._tasks_parallel_auto_detect;
 
 function
   _global_variables() {
@@ -224,9 +248,10 @@ async function
       _get_date_human();
   }
   _cache_dir_auto_detect();
+
   if ( typeof(
-         target_command) == "undefined" ||
-       target_command == "" ) {
+         wallet_name) == "undefined" ||
+       wallet_name == "" ) {
     wallet_name =
       "default";
   }
@@ -234,12 +259,9 @@ async function
          target_command) == "undefined" ||
        target_command == "" ) {
     target_command =
-      "get";
+      "list";
   }
-  if ( networks_all == "" ) {
-    networks_all =
-      "n";
-  }
+  _wallet_name_auto_detect();
   _tasks_parallel_auto_detect();
   _call_timeout_auto_detect();
   if ( config_dir == "" ) {
@@ -254,10 +276,6 @@ async function
       `${_homedir_get()}/.cache/evm-wallet`;
   }
   _target_key_auto_detect();
-  if ( balance_lifespan == "" ) {
-    balance_lifespan =
-      "3600";
-  }
   if ( typeof(
          retries_max) == "undefined" ||
        retries_max == "" ) {
@@ -316,6 +334,11 @@ async function
     qr_support =
       "n";
   }
+  _input_type_auto_detect();
+  if ( key_publish == "" ) {
+    key_publish =
+      "n";
+  }
   return true;
 }
 
@@ -340,26 +363,25 @@ function
       `                  Call date:   ${call_date}`,
       `        Runtime environment:   ${runtime_environment}`,
       `             Target command:   ${target_command}`,
-      `                Wallet name:   ${wallet_name}`,
-      `                 Target key:   ${target_key}`,
-      `               Target value:   ${target_value}`,
-      `               All networks:   ${networks_all}`,
-      `       RPC selection method:   ${rpc_selection}`,
-      ` Explorers selection method:   ${explorer_selection}`,
-      `               Measure unit:   ${measure_unit}`,
-      `           Balance lifespan:   ${balance_lifespan}`,
-      `             Send options:`,
-      `              Currency type:   ${currency_type}`,
-      `           Currency address:   ${currency_address}`,
+      `                Command key:   ${target_key}`,
+      `              Command value:   ${target_value}`,
+      `          Receive options:`,
+      `                 Input type:   ${input_type}`,
       `             List options:`,
       `                Output type:   ${output_type}`,
+      `                With colons:   ${with_colons}`,
+      `            GNUPG directory:   ${gnupg_home}`,
+      `     GNUPG public directory:   ${gnupg_public}`,
+      `          New key options:`,
+      `             Key passphrase:   ${passphrase_show}`,
+      `                Key comment:   ${key_comment}`,
+      `                Publish key:   ${publish_key}`,
       `      Credentials options:`,
+      `                Wallet name:   ${wallet_name}`,
+      `             Wallet address:   ${wallet_address}`,
       `                Wallet path:   ${wallet_path}`,
       `                Wallet seed:   ${wallet_seed}`,
       `                    API Key:   ${api_key}`,
-      `             Wallet address:   ${wallet_address}`,
-      `            Key fingerprint:   ${key_fingerprint}`,
-      `  Quantum resistant ciphers:   ${qr_support}`,
       `          Network options:`,
       `            Maximum retries:   ${retries_max}`,
       `               Call timeout:   ${call_timeout}`,
@@ -367,7 +389,6 @@ function
       `           LibEVM options:`,
       `             Target network:   ${target_networks[0]}`,
       `      Application options:`,
-      `    Configuration directory:   ${config_dir}`,
       `            Cache directory:   ${cache_dir}`,
     ];
   for ( _line of _text ) {
@@ -512,6 +533,8 @@ async function
       "booleans": [
         "h",
         "help",
+        "Q",
+        "with-colons",
         "v",
         "verbose"
       ],
@@ -530,18 +553,10 @@ async function
     "y";
   runtime_environment =
     "node";
-  if ( _argv["h"] == true ) {
-    _help_display =
-      true;
-  }
-  if ( _argv["help"] == true ) {
-    _help_display =
-      true;
-  }
-  if ( ( _options.indexOf(
-           "--help") > -1 ||
-         _options.indexOf(
-           "-h") > -1) ) {
+  if ( _argv[
+         "h"] ||
+       _argv[
+         "help"] ) {
     _help_display =
       true;
   }
@@ -551,6 +566,17 @@ async function
     await _overrides_set();
     _usage(
       0);
+  }
+  if ( _argv[
+         "Q"] ||
+       _argv[
+         "with-colons"] ) {
+    with_colons =
+      "y";
+  }
+  else {
+    with_colons =
+      "n";
   }
   if ( typeof(
        _argv) != "undefined" &&
@@ -565,61 +591,19 @@ async function
        _argv) != "undefined" &&
        1 < _argv[
              "_"].length ) {
-    if ( target_command == "list" ) {
-      target_key =
-        _argv[
-          "_"][
-            1];
-    }
-    else {
-      /* eslint-disable-next-line
-           no-global-assign */
-      wallet_name =
-        _argv[
-          "_"][
-            1];
-    }
+    command_key =
+      _argv[
+        "_"][
+          1];
   }
   if ( typeof(
        _argv) != "undefined" &&
        2 < _argv[
              "_"].length ) {
-    if ( target_command == "list" ) {
-      true;
-    }
-    else if ( target_command == "send" ) {
-      const _key = _argv._[2];
-      target_key =
-          _argv[
-            "_"][
-              2].toString();
-    }
-    else {
-      /* eslint-disable-next-line
-           no-global-assign */
-      target_key =
-        _argv[
-          "_"][
-            2];
-    }
-  }
-  if ( typeof(
-       _argv) != "undefined" &&
-       2 < _argv[
-             "_"].length ) {
-    target_key =
+    command_value =
       _argv[
         "_"][
           2];
-  }
-  if ( typeof(
-       _argv) != "undefined" &&
-       3 < _argv[
-             "_"].length ) {
-    target_value =
-      _argv[
-        "_"][
-          3];
   }
   if ( "R" in _argv ) {
     rpc_selection =

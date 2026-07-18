@@ -103,14 +103,18 @@ build-man:
 	  -v \
 	  "man/variables.rst" \
 	  "build/man"; \
+	cp \
+	  -v \
+	  "man/evm-gpg.1.rst" \
+	  "build/man"; \
 	ls \
 	  -lsh \
 	  "build/man"; \
 	cat \
-	  "man/$(_PROJECT).1.rst" | \
+	  "man/evm-gpg.1.rst" | \
 	  sed \
-	    "s/$(_PROJECT)/$(_PROJECT_NPM)/g" > \
-	    "build/man/$(_PROJECT_NPM).1.rst"; \
+	    "s/evm-gpg/evm-gpg.js/g" > \
+	    "build/man/evm-gpg.js.1.rst"; \
 	_version="$$( \
 	  npm \
 	    view \
@@ -125,10 +129,13 @@ build-man:
 	  -i \
 	  "build/man/variables.rst"; \
 	rst2man \
-	  "build/man/$(_PROJECT_NPM).1.rst" \
-	  "build/man/$(_PROJECT_NPM).1"; \
+	  "build/man/evm-gpg.1.rst" \
+	  "build/man/evm-gpg.1"; \
+	rst2man \
+	  "build/man/evm-gpg.js.1.rst" \
+	  "build/man/evm-gpg.js.1"; \
 	rm \
-	  "build/man/$(_PROJECT_NPM).1.rst";
+	  "build/man/evm-gpg.js.1.rst";
 	# rm \
 	#   "build/man/variables.rst"
 
