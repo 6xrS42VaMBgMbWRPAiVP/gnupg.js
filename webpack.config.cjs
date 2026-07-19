@@ -96,6 +96,10 @@ module.exports = {
         _path.resolve(
           __dirname,
           'node_modules/opfs/opfs'),
+      "evm-gnupg":
+        _path.resolve(
+          __dirname,
+          './libevm-gpg'),
       "evm-wallet.js":
         _path.resolve(
           __dirname,
@@ -103,7 +107,7 @@ module.exports = {
       "evm-contracts-tools":
         _path.resolve(
           __dirname,
-          "evm-contracts-tools"),
+          "node_modules/evm-contracts-tools/evm-contracts-tools"),
       "fs":
         _path.resolve(
           __dirname,

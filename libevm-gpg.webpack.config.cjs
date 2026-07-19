@@ -103,7 +103,7 @@ module.exports = {
       "evm-contracts-tools":
         _path.resolve(
           __dirname,
-          "evm-contracts-tools"),
+          "node_modules/evm-contracts-tools/evm-contracts-tools"),
       "evm-transactions-tools":
         _path.resolve(
           __dirname,
