@@ -440,7 +440,7 @@ function
       "                              name respectively if the output type",
       "                              selected is 'fingerprint', 'address'",
       "                              or contact.",
-      ""
+      "",
       "  import sources:",
       "    directory                 GNUPG home directory",
       "                              from which to import the key.",
