@@ -81,6 +81,8 @@
       "^0.0.70",
     "libevm":
       "^0.0.32",
+    "openpgpjs":
+      "npm:@themartiancompany/openpgpjs^6.3.1",
     "yargs":
       "18.0.0"
   },
