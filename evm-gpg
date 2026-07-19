@@ -410,7 +410,7 @@ function
       "      <key>",
       "      <value>",
       "",
-      "  commands:,
+      "  commands:",
       "    new",
       "      <username>",
       "      <full-name>",
