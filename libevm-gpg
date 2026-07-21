@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 /**    ----------------------------------------------------------------
- *     libsolidity-compiler
+ *     libevm-gnupg
  *     ----------------------------------------------------------------
  *     Copyright ©
  *       Pellegrino Prevete
@@ -157,18 +157,29 @@ const
 const
   _wallet_new =
     _evm_wallet_module._wallet_new;
-
 const
-  _solidity_compiler_module =
+  _openpgpjs_module =
     require(
-      "./lib/compiler");
-/* global
-     _solidity_compiler */
-const
-  _solidity_compiler =
-    _solidity_compiler_module._solidity_compiler;
+      "openpgpjs");
+
+function
+  _evm_gpg() {
+  let
+    _line;
+  const
+    _openpgpjs_things =
+      Object.keys(
+        _openpgpjs_module);
+  console.log(
+    _openpgpjs_module);
+  for ( _line of _openpgpjs_things ) {
+    console.log(
+      _line);
+  }
+}
+
 
 module.exports = {
-  _solidity_compiler:
-    _solidity_compiler
+  _evm_gpg:
+    _evm_gpg
 };
