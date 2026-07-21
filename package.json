@@ -78,7 +78,7 @@
     "evm-contracts-tools":
       "^0.0.46",
     "evm-wallet.js":
-      "^0.0.70",
+      "^0.0.72",
     "libevm":
       "^0.0.32",
     "openpgp":
@@ -92,7 +92,7 @@
     "evm-gnupg":
       "./libevm-gpg",
     "evm-wallet.js":
-      "^0.0.70",
+      "^0.0.72",
     "libevm":
       "^0.0.32"
   },

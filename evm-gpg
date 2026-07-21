@@ -329,7 +329,7 @@ async function
   // See https://github.com/openpgpjs/openpgpjs/issues/2004
   if ( qr_support == "" ) {
     qr_support =
-      "n";
+      "y";
   }
   _input_type_auto_detect();
   if ( key_publish == "" ) {
@@ -809,32 +809,29 @@ async function
   _config_show();
   const
     app_opts = [
-      target_command,
-      wallet_name,
-      wallet_path,
-      wallet_password,
-      wallet_seed,
-      key_fingerprint,
-      config_dir,
-      cache_dir,
-      networks_all,
-      rpc_selection,
-      api_key,
-      retries_max,
-      tasks_parallel,
-      call_timeout,
-      measure_unit,
-      balance_lifespan,
-      currency_type,
-      currency_address,
-      output_type,
-      target_key,
-      target_value,
-      target_networks
+      _wallet_name,
+      _wallet_path,
+      _wallet_password,
+      _wallet_seed,
+      _wallet_address,
+      _gnupg_home,
+      _gnupg_public,
+      _key_passphrase,
+      _key_comment,
+      _with_colons,
+      _input_type,
+      _output_type,
+      _key_type,
+      _key_publish,
+      _cache_dir,
+      _target_command,
+      _command_key,
+      _command_value,
+      _command_args
     ];
   const
     _results =
-      await _evm_wallet.apply(
+      await _evm_gpg.apply(
         null,
         app_opts);
   const
@@ -875,9 +872,9 @@ async function
 _global_variables();
 _libevm_global_variables();
 if ( _cmdline_check(
-       "solidity-compiler.js") == true ||
+       "evm-gpg.js") ||
      _cmdline_check(
-       "solidity-compiler") == true ) {
+       "evm-gpg") ) {
   _cmdline_parse();
 }
 else {

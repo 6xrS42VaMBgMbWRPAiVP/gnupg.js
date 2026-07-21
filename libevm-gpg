@@ -88,10 +88,10 @@ const
     require(
       "evm-wallet.js");
 /* global
-     _address_get */
+     _wallet_address_get */
 const
-  _address_get =
-    _evm_wallet_module._address_get;
+  _wallet_address_get =
+    _evm_wallet_module._wallet_address_get;
 /* global
      _balance_check */
 const
@@ -173,6 +173,111 @@ function
 }
 
 function
+  _keys_new_cmd(
+    _cache_dir) {
+  const
+    _tmp_file =
+      `${_cache_dir}/temp.key`;
+}
+
+async function
+  _query_get(
+    _wallet_name,
+    _wallet_address,
+    _query) {
+  let
+    _address,
+    _wallet_address_get_args;
+  _address =
+    "";
+  if ( _wallet_name != "" ) {
+    _wallet_address_get_args = [
+      "",           // config dir,
+      _wallet_name,
+      _wallet_seed
+    ];
+    _address =
+      await _wallet_address_get.apply(
+        null,
+        _wallet_address_get_args);
+  }
+  if ( _wallet_address != "" ) {
+    _address =
+      _wallet_address;
+  }
+  if ( _query == "" &&
+       _address != "" ) {
+    _query =
+      `@${_address}`;
+  }
+  return _query;
+}
+
+async function
+  _keys_list_cmd(
+    _cache_dir,
+    _gnupg_public,
+    _wallet_name,
+    _query) {
+  let
+    _keys_list_args,
+    _query_out,
+    _result;
+  _query_out =
+    [];
+  const
+    _results =
+      [];
+  const
+    _query_get_args = [
+      _wallet_name,
+      _query
+    ];
+  _query =
+    await _query_get.apply(
+      null,
+      _query_get_args);
+  if ( _output_type == "full" &&
+       _with_colons == "n" ) {
+    _query_out =
+      _query_out.concat([
+        "",
+        `GNUPG private home directory ('${_gnupg_home}')`,
+        ""
+      ]);
+    _keys_list_args = [
+      _gnupg_home,
+      _output_type,
+      _query
+    ];
+    _keys =
+      _keys_list.apply(
+        null,
+        _keys_list_args);
+  }
+  if ( _output_type == "full" &&
+       _with_colons == "n" ) {
+    _query_out =
+      _query_out.concat([
+        "",
+        `GNUPG public home directory ('${_gnupg_public}')`,
+        ""
+      ]);
+    _keys_list_args = [
+      _gnupg_public,
+      _output_type,
+      _query
+    ];
+    keys =
+      _keys_list.apply(
+        null,
+        _keys_list_args);
+  }
+  console.log(
+    _keys);
+}
+
+async function
   _evm_gpg(
     _wallet_name,
     _wallet_path,
@@ -214,7 +319,19 @@ function
   _gnupg_public_setup();
   for ( _command of _commands_available ) {
     if ( _command == "new" ) {
-      _keys_new();
+      _keys_new_cmd(
+        _cache_dir);
+      _command_flag =
+        true;
+    }
+    else if ( _command == "list" ) {
+      const
+        _query =
+          _command_key;
+      await _keys_list_cmd(
+        _cache_dir,
+        _wallet_name,
+        _query);
       _command_flag =
         true;
     }
