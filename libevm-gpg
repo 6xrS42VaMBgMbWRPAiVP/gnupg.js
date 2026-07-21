@@ -163,6 +163,16 @@ const
       "openpgp");
 
 function
+  _output_type_check() {
+  return true;
+}
+
+function
+  _gnupg_public_setup() {
+  return true;
+}
+
+function
   _evm_gpg(
     _wallet_name,
     _wallet_path,
@@ -185,22 +195,41 @@ function
     _command_args) {
   let
     _args,
+    _command,
+    _command_flag,
     _line,
     _msg;
+  _command_flag =
+    false;
   const
-    _openpgpjs_things =
-      Object.keys(
-        _openpgpjs_module);
-  console.log(
-    _openpgpjs_module);
-  for ( _line of _openpgpjs_things ) {
-    console.log(
-      _line);
+    _commands_available = [
+      // "export",
+      // "import",
+      // "list",
+      "new",
+      // "publish",
+      // "receive"
+    ];
+  _output_type_check();
+  _gnupg_public_setup();
+  for ( _command of _commands_available ) {
+    if ( _command == "new" ) {
+      _keys_new();
+      _command_flag =
+        true;
+    }
+  }
+  if ( ! _command_flag ) {
+    _msg =
+      `Unknown command '${_target_command}'.`;
+    throw _msg;
   }
 }
 
 
 module.exports = {
   _evm_gpg:
-    _evm_gpg
+    _evm_gpg,
+  // _output_type_check:
+  //   _output_type_check,
 };
