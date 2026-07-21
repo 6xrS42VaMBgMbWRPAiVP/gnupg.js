@@ -116,6 +116,10 @@ module.exports = {
         _path.resolve(
           __dirname,
           'node_modules/libevm/libevm'),
+      "openpgp":
+        _path.resolve(
+          __dirname,
+          'node_modules/openpgp/dist/node/openpgp.min.cjs'),
       "path":
         _path.resolve(
           __dirname,

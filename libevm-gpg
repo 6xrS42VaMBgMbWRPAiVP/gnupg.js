@@ -160,12 +160,33 @@ const
 const
   _openpgpjs_module =
     require(
-      "openpgpjs");
+      "openpgp");
 
 function
-  _evm_gpg() {
+  _evm_gpg(
+    _wallet_name,
+    _wallet_path,
+    _wallet_password,
+    _wallet_seed,
+    _wallet_address,
+    _gnupg_home,
+    _gnupg_public,
+    _key_passphrase,
+    _key_comment,
+    _with_colons,
+    _input_type,
+    _output_type,
+    _key_type,
+    _key_publish,
+    _cache_dir,
+    _target_command,
+    _command_key,
+    _command_value,
+    _command_args) {
   let
-    _line;
+    _args,
+    _line,
+    _msg;
   const
     _openpgpjs_things =
       Object.keys(

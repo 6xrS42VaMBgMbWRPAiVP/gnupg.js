@@ -96,6 +96,10 @@ module.exports = {
         _path.resolve(
           __dirname,
           'node_modules/opfs/opfs'),
+      "openpgp":
+        _path.resolve(
+          __dirname,
+          'node_modules/openpgp/dist/node/openpgp.min.cjs'),
       "evm-gnupg":
         _path.resolve(
           __dirname,
