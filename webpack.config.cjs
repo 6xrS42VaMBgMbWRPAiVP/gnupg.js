@@ -37,7 +37,7 @@ const
       __dirname);
 const
   _input_file_name =
-    `evm-gpg`;
+    `gpg`;
 const
   _input_file_path =
     `./${_input_file_name}`;
@@ -100,26 +100,14 @@ module.exports = {
         _path.resolve(
           __dirname,
           'node_modules/openpgp/dist/node/openpgp.min.cjs'),
-      "evm-gnupg":
+      "gnupg":
         _path.resolve(
           __dirname,
-          './libevm-gpg'),
-      "evm-wallet.js":
-        _path.resolve(
-          __dirname,
-          'node_modules/evm-wallet.js/libevm-wallet'),
-      "evm-contracts-tools":
-        _path.resolve(
-          __dirname,
-          "node_modules/evm-contracts-tools/evm-contracts-tools"),
+          './libgpg'),
       "fs":
         _path.resolve(
           __dirname,
           "node_modules/fs/fs"),
-      "libevm":
-        _path.resolve(
-          __dirname,
-          "node_modules/libevm/libevm"),
       "path":
         _path.resolve(
           __dirname,

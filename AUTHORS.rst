@@ -27,9 +27,9 @@
    If not, see <https://www.gnu.org/licenses/>.
 
 
-============================
-Solidity Compiler Authors
-============================
+=======================================================
+GNU Privacy Guard Javascript implementation Authors
+=======================================================
 
 * Pellegrino Prevete
   * eth-mail

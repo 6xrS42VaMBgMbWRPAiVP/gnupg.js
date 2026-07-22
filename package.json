@@ -1,6 +1,6 @@
 { "name": "gnupg",
   "version":
-    "0.0.1",
+    "0.0.2",
   "description":
     "GNU Privacy Guard Javascript implementation.",
   "funding": {
@@ -77,12 +77,6 @@
   "dependencies": {
     "crash-js":
       "^0.11.111111111111",
-    "evm-contracts-tools":
-      "^0.0.46",
-    "evm-wallet.js":
-      "^0.0.72",
-    "libevm":
-      "^0.0.32",
     "openpgp":
       "npm:@themartiancompany/openpgpjs@^6.99.0",
     "yargs":
@@ -92,11 +86,7 @@
   },
   "overrides": {
     "gnupg":
-      "./libgpg",
-    "evm-wallet.js":
-      "^0.0.72",
-    "libevm":
-      "^0.0.32"
+      "./libgpg"
   },
   "type":
     "commonjs",

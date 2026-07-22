@@ -29,7 +29,7 @@ import { defineConfig } from "eslint/config";
 
 const
   _project =
-    "evm-gnupg";
+    "gpg";
 
 const
   _ignores = [
@@ -53,7 +53,7 @@ export default defineConfig([
        "prefer-const":
          "error" },
    files:
-     [ "**/*js,mjs,cjs}",
+     [ "**/*.{js,mjs,cjs}",
        `**/${_project}*`,
        `**/lib${_project}*`
      ],
