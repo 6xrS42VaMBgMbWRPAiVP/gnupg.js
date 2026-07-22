@@ -66,18 +66,10 @@
       false
   },
   "scripts": {
-    "build-bin":
-      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details && mv 'gpg.js' 'dist/gpg'",
-    "build-fs-worker":
-      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details; cp 'fs-worker.js' 'dist/gpg'; cp 'fs-worker.js' 'dist/libgpg'",
-    "build-lib":
-      "npx webpack --mode 'production' --config 'libgpg.webpack.config.cjs' --stats-error-details; mv 'libgpg.js' 'dist/libgpg'",
-    "build":
-      "npm run lint; npm run build-fs-worker; npm run build-lib; npm run build-bin",
     "lint":
       "npx eslint .",
     "publish-npm":
-      "npm run build; npm publish --access public",
+      "npm publish --access public",
     "start":
       "npx safely-serve 'dist/gpg'",
     "test":
