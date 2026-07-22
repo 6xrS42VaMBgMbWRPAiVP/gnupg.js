@@ -106,9 +106,6 @@ build-npm:
 	npm \
 	  install \
 	  "."; \
-	chmod \
-	  +x \
-	  "evm-gpg"; \
 	npm \
 	  pack; \
 	mv \
