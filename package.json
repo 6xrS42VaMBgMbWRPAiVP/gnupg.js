@@ -49,13 +49,13 @@
   },
   "dependencies": {
     "gnupg":
-      "0.0.1"
+      "0.0.3"
   },
   "optionalDependencies": {
   },
   "overrides": {
     "gnupg.js":
-      "gnupg@^0.0.1"
+      "gnupg@^0.0.3"
   },
   "type":
     "commonjs",
@@ -66,8 +66,6 @@
       false
   },
   "scripts": {
-    "lint":
-      "npx eslint .",
     "publish-npm":
       "npm publish --access public",
     "start":
