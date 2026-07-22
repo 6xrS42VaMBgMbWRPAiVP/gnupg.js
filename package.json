@@ -2,7 +2,7 @@
   "version":
     "0.0.1",
   "description":
-    "GNU Privacy Guard Javascript implementation.",
+    "Alias for the 'gnupg' package.",
   "funding": {
     "type":
       "patreon",
@@ -10,29 +10,18 @@
       "https://patreon.com/tallero"
   },
   "man": [
-    "./man/evm-gpg.1"
   ],
   "files": [
     "AUTHORS.rst",
     "COPYING",
     "README.md",
-    "dist",
-    "lib",
-    "libgpg",
-    "libgpg.webpack.config.js",
-    "gpg",
-    "fs-worker.webpack.config.js",
-    "package.json",
-    "serve.json",
-    "webpack.config.js"
+    "package.json"
   ],
   "keywords": [
     "gnupg",
-    "evm-gnupg",
     "ur",
-    "themartiancompany",
     "dogeos",
-    "ethereum"
+    "themartiancompany"
   ],
   "homepage":
     "https://github.com/themartiancompany/gnupg.js",
@@ -57,58 +46,19 @@
       "https://github.com/themartiancompany"
   },
   "devDependencies": {
-    "crash-js-webpack":
-      "^0.0.40",
-    "flatted":
-      "^3.2.9",
-    "eslint":
-      "^10.0.3",
-    "globals":
-      "^17.3.0",
-    "@eslint/js":
-      "^10.0.1",
-    "safely-serve":
-      "^0.0.9",
-    "webpack":
-      "^5.102.1",
-    "webpack-cli":
-      "^6.0.1"
   },
   "dependencies": {
-    "crash-js":
-      "^0.11.111111111111",
-    "evm-contracts-tools":
-      "^0.0.46",
-    "evm-wallet.js":
-      "^0.0.72",
-    "libevm":
-      "^0.0.32",
-    "openpgp":
-      "npm:@themartiancompany/openpgpjs@^6.99.0",
-    "yargs":
-      "18.0.0"
+    "gnupg":
+      "0.0.1"
   },
   "optionalDependencies": {
   },
   "overrides": {
-    "gnupg":
-      "./libgpg",
-    "evm-wallet.js":
-      "^0.0.72",
-    "libevm":
-      "^0.0.32"
+    "gnupg.js":
+      "gnupg@^0.0.1"
   },
   "type":
     "commonjs",
-  "main":
-    "gpg",
-  "bin":
-    { 
-      "gpg":
-        "gpg",
-      "gpg.js":
-        "gpg.js"
-    },
   "yargs": {
     "parse-numbers":
       false,

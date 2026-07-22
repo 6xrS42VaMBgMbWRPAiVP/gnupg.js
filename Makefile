@@ -66,19 +66,7 @@ NPM_FILES=\
   "package.json" \
   "webpack.config.cjs"
 
-all: build-man build-npm
-
-check: eslint
-
-eslint:
-
-	npm \
-	  install \
-	  --save-dev \
-	  "."; \
-	npx \
-	  eslint \
-	    "."
+all: build-npm
 
 clean:
 
@@ -88,61 +76,8 @@ clean:
 	  -rf \
 	  "node_modules"
 
-build-man:
-
-	git \
-	  submodule \
-	    update \
-	    --init \
-	      "man" || \
-	true; \
-	mkdir \
-	  -p \
-	  "build/man"; \
-	cp \
-	  -v \
-	  "man/variables.rst" \
-	  "build/man"; \
-	cp \
-	  -v \
-	  "man/evm-gpg.1.rst" \
-	  "build/man"; \
-	ls \
-	  -lsh \
-	  "build/man"; \
-	cat \
-	  "man/evm-gpg.1.rst" | \
-	  sed \
-	    "s/evm-gpg/evm-gpg.js/g" > \
-	    "build/man/evm-gpg.js.1.rst"; \
-	_version="$$( \
-	  npm \
-	    view \
-	      "$${PWD}" \
-	      "version")"; \
-	sed \
-	  "s/insert.version.here/$${_version}/" \
-	  -i \
-	  "build/man/variables.rst"; \
-	sed \
-	  "s/insert.version.here/$${_tag}/" \
-	  -i \
-	  "build/man/variables.rst"; \
-	rst2man \
-	  "build/man/evm-gpg.1.rst" \
-	  "build/man/evm-gpg.1"; \
-	rst2man \
-	  "build/man/evm-gpg.js.1.rst" \
-	  "build/man/evm-gpg.js.1"; \
-	rm \
-	  "build/man/evm-gpg.js.1.rst";
-	# rm \
-	#   "build/man/variables.rst"
-
 build-npm:
 
-	make \
-	  build-man
 	for _file in $(NPM_FILES); do \
 	  if [[ -d "$${_file}" ]]; then \
 	    mkdir \
@@ -188,29 +123,7 @@ build-npm:
 	  ".."
 
 
-install: install-npm install-scripts install-doc install-examples install-man
-
-install-scripts:
-
-	$(_INSTALL_DIR) \
-	  "$(LIB_DIR)"
-	for _file in $(NPM_FILES); do \
-	  if [[ -d "$${_file}" ]]; then \
-	    cp \
-	      -r \
-	      "$${_file}" \
-	      "$(LIB_DIR)/nodejs"; \
-	  elif [[ -e "$${_file}" ]]; then \
-	    $(_INSTALL_FILE) \
-	      "$${_file}" \
-	      "$(LIB_DIR)/nodejs/$${_file}"; \
-	  fi; \
-	done
-	ln \
-	  -s \
-	  "$(PREFIX)/lib/$(_PROJECT_NPM)/nodejs/lib$(_PROJECT_NPM)" \
-	  "$(LIB_DIR)/$(_PROJECT_NPM)-js" || \
-	true
+install: install-npm
 
 install-npm:
 
@@ -250,19 +163,4 @@ publish-npm:
 	  --access \
 	    "public"
 
-install-doc:
-
-	$(_INSTALL_FILE) \
-	  $(DOC_FILES) \
-	  -t \
-	  $(DOC_DIR)
-
-install-man:
-
-	$(_INSTALL_DIR) \
-	  "$(MAN_DIR)/man1"
-	$(_INSTALL_FILE) \
-	  "build/man/$(_PROJECT).1" \
-	  "$(MAN_DIR)/man1/$(_PROJECT).1"
-
-.PHONY: check build-man build-npm clean install install-doc install-man install-npm install-scripts shellcheck
+.PHONY: build-npm clean install install-npm
