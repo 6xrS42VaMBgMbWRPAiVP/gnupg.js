@@ -26,7 +26,7 @@
 
 SHELL=bash
 PREFIX ?= /usr/local
-_PROJECT=evm-gnupg
+_PROJECT=gnupg.js
 _PROJECT_NPM=$(_PROJECT)
 _NAMESPACE=themartiancompany
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
