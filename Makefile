@@ -56,15 +56,8 @@ NPM_FILES=\
   "README.md" \
   "COPYING" \
   "AUTHORS.rst" \
-  "dist" \
-  "evm-gpg" \
-  "lib" \
-  "eslint.config.mjs" \
-  "fs-worker.webpack.config.cjs" \
-  "libevm-gpg" \
-  "libevm-gpg.webpack.config.cjs" \
-  "package.json" \
-  "webpack.config.cjs"
+  "index.js" \
+  "package.json"
 
 all: build-npm
 

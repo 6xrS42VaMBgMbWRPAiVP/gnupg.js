@@ -15,6 +15,7 @@
     "AUTHORS.rst",
     "COPYING",
     "README.md",
+    "index.js",
     "package.json"
   ],
   "keywords": [
@@ -59,6 +60,8 @@
   },
   "type":
     "commonjs",
+  "main":
+    "index.js",
   "yargs": {
     "parse-numbers":
       false,
