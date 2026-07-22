@@ -1,8 +1,8 @@
-{ "name": "evm-gnupg",
+{ "name": "gnupg",
   "version":
-    "0.0.7",
+    "0.0.1",
   "description":
-    "'OpenPGP on Ethereum' reference Javascript client.",
+    "GNU Privacy Guard Javascript implementation.",
   "funding": {
     "type":
       "patreon",
@@ -18,31 +18,33 @@
     "README.md",
     "dist",
     "lib",
-    "libevm-gpg",
-    "libevm-gpg.webpack.config.js",
-    "evm-git",
+    "libgpg",
+    "libgpg.webpack.config.js",
+    "gpg",
     "fs-worker.webpack.config.js",
     "package.json",
     "serve.json",
     "webpack.config.js"
   ],
   "keywords": [
+    "gnupg",
+    "evm-gnupg",
     "ur",
     "themartiancompany",
     "dogeos",
     "ethereum"
   ],
   "homepage":
-    "https://github.com/themartiancompany/evm-gnupg",
+    "https://github.com/themartiancompany/gnupg.js",
   "bugs": {
     "url":
-      "https://github.com/themartiancompany/evm-gnupg.js/issues"
+      "https://github.com/themartiancompany/gnupg.js/issues"
   },
   "repository": {
     "type":
       "git",
     "url":
-      "git+https://github.com/themartiancompany/evm-gnupg.js.git"
+      "git+https://github.com/themartiancompany/gnupg.js.git"
   },
   "license":
     "AGPL-3.0-or-later",
@@ -89,8 +91,8 @@
   "optionalDependencies": {
   },
   "overrides": {
-    "evm-gnupg":
-      "./libevm-gpg",
+    "gnupg":
+      "./libgpg",
     "evm-wallet.js":
       "^0.0.72",
     "libevm":
@@ -99,13 +101,13 @@
   "type":
     "commonjs",
   "main":
-    "libevm-gpg",
+    "gpg",
   "bin":
     { 
-      "evm-gpg":
-        "evm-gpg",
-      "evm-gpg.js":
-        "evm-gpg.js"
+      "gpg":
+        "gpg",
+      "gpg.js":
+        "gpg.js"
     },
   "yargs": {
     "parse-numbers":
@@ -115,19 +117,19 @@
   },
   "scripts": {
     "build-bin":
-      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details && mv 'evm-gpg.js' 'dist/evm-gpg'",
+      "npx webpack --mode 'production' --config 'webpack.config.cjs' --stats-error-details && mv 'gpg.js' 'dist/gpg'",
     "build-fs-worker":
-      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details && cp 'fs-worker.js' 'dist/evm-gpg' && cp 'fs-worker.js' 'dist/libevm-gpg'",
+      "npx webpack --mode 'production' --config 'fs-worker.webpack.config.cjs' --stats-error-details; cp 'fs-worker.js' 'dist/gpg'; cp 'fs-worker.js' 'dist/libgpg'",
     "build-lib":
-      "npx webpack --mode 'production' --config 'libevm-gpg.webpack.config.cjs' --stats-error-details && mv 'libevm-gpg.js' 'dist/libevm-gpg'",
+      "npx webpack --mode 'production' --config 'libgpg.webpack.config.cjs' --stats-error-details; mv 'libgpg.js' 'dist/libgpg'",
     "build":
-      "npm run lint && npm run build-fs-worker && npm run build-lib && npm run build-bin",
+      "npm run lint; npm run build-fs-worker; npm run build-lib; npm run build-bin",
     "lint":
       "npx eslint .",
     "publish-npm":
-      "npm run build && npm publish --access public",
+      "npm run build; npm publish --access public",
     "start":
-      "npx safely-serve 'dist/evm-gpg'",
+      "npx safely-serve 'dist/gpg'",
     "test":
       "echo \"Error: no test specified\" && exit 1"
   }
